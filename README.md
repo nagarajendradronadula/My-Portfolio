@@ -1,7 +1,3 @@
-Certainly, here’s a comprehensive report on your **My-Portfolio** repository, incorporating all the requested changes.
-
----
-
 # **My Portfolio Repository Overview**  
 GitHub Repository: [https://github.com/nagarajendradronadula/My-Portfolio](https://github.com/nagarajendradronadula/My-Portfolio)  
 Deployed Website: [https://dnr-portfolio.vercel.app](https://dnr-portfolio.vercel.app)  
