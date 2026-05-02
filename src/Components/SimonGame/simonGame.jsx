@@ -1,9 +1,9 @@
 import { useState } from "react";
-import "./simonGame.css";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 
 const colors = ["red", "green", "blue", "yellow"];
+const colorClass = { red: "btn-red", green: "btn-green", blue: "btn-blue", yellow: "btn-yellow" };
 
 const SimonGame = () => {
   const [sequence, setSequence] = useState([]);
@@ -13,11 +13,13 @@ const SimonGame = () => {
   const [message, setMessage] = useState("Press Start to Play");
   const [level, setLevel] = useState(0);
 
+  const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
+
   const startGame = () => {
     setSequence([]);
     setPlayerSequence([]);
     setIsGameActive(true);
-    setMessage("Game Started! Watch the sequence...");
+    setMessage("Watch the sequence...");
     setLevel(1);
     generateNextStep([]);
   };
@@ -49,99 +51,85 @@ const SimonGame = () => {
         clearInterval(interval);
         setTimeout(() => {
           setIsPlayerTurn(true);
-          setMessage(`Level ${level}: Your Turn. Repeat the sequence!`);
+          setMessage(`Level ${newSequence.length}: Your Turn!`);
         }, 500);
       }
-    }, 1000);
+    }, 800);
   };
 
   const highlightColor = (color) => {
-    const colorButton = document.getElementById(color);
-    if (colorButton) {
-      colorButton.classList.add("active");
-      setTimeout(() => {
-        colorButton.classList.remove("active");
-      }, 500);
+    const btn = document.getElementById(`simon-${color}`);
+    if (btn) {
+      btn.classList.add("active");
+      setTimeout(() => btn.classList.remove("active"), 400);
     }
   };
 
   const handleColorClick = (color) => {
     if (!isPlayerTurn || !isGameActive) return;
+    const updated = [...playerSequence, color];
+    setPlayerSequence(updated);
 
-    const updatedPlayerSequence = [...playerSequence, color];
-    setPlayerSequence(updatedPlayerSequence);
-
-    if (
-      updatedPlayerSequence.join("") !==
-      sequence.slice(0, updatedPlayerSequence.length).join("")
-    ) {
+    if (updated.join("") !== sequence.slice(0, updated.length).join("")) {
       setMessage("Wrong! Game Over!");
       stopGame();
       return;
     }
 
-    if (updatedPlayerSequence.length === sequence.length) {
-      setMessage("Correct! Watch the next sequence...");
-      setLevel((prevLevel) => prevLevel + 1);
+    if (updated.length === sequence.length) {
+      setMessage("Correct! Next round...");
+      setLevel((prev) => prev + 1);
       setIsPlayerTurn(false);
-      setTimeout(() => generateNextStep(sequence), 1000);
+      setTimeout(() => generateNextStep(sequence), 800);
     }
   };
 
-  // Animate on view
-  const { ref, inView } = useInView({ threshold: 0.5, triggerOnce: false });
-
-  // Slide variant (used by heading and section)
-  const slideVariant = {
-    hidden: { x: "100vw" },
-    visible: {
-      x: 0,
-      transition: { duration: 3, ease: "easeInOut" },
-    },
-  };
-
-  // Fade variant for image and content
-  const fadeVariant = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { duration: 3, delay: 0.5, ease: "easeInOut" },
-    },
-  };
-
   return (
-    <motion.div
-      id="FunGame"
-      className="simon-game"
-      ref={ref}
-      variants={{slideVariant, fadeVariant}}
-      initial={{ x: 200, opacity: 0 }}
-      animate={inView ? { x: 0, opacity: 1 } : { x: 200, opacity: 0 }}
-    >
-      <div className="text-center w-full">
-        <h1 className="game-title headings">Simon Game</h1>
+    <section id="fungame" className="simon-section" ref={ref}>
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-heading">
+            Simon <span className="gradient-text">Game</span>
+          </h2>
+          <div className="accent-line" />
+          <p className="section-subtitle">Take a break and test your memory</p>
+        </motion.div>
+
+        <motion.div
+          className="glass-card"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <p className="game-message">{message}</p>
+          {level > 0 && <p className="game-level">Level: {level}</p>}
+
+          <div className="simon-board">
+            {colors.map((color) => (
+              <button
+                key={color}
+                id={`simon-${color}`}
+                className={`simon-btn ${colorClass[color]}`}
+                onClick={() => handleColorClick(color)}
+              />
+            ))}
+          </div>
+
+          <div className="simon-controls">
+            <button className="simon-ctrl-btn simon-start" onClick={startGame}>
+              Start
+            </button>
+            <button className="simon-ctrl-btn simon-stop" onClick={stopGame}>
+              Stop
+            </button>
+          </div>
+        </motion.div>
       </div>
-      <p className="game-message">{message}</p>
-      {level > 0 && <p className="game-level">Level: {level}</p>}
-      <div className="board">
-        {colors.map((color) => (
-          <button
-            key={color}
-            id={color}
-            className={`color-button ${color}`}
-            onClick={() => handleColorClick(color)}
-          ></button>
-        ))}
-      </div>
-      <div className="controls">
-        <button className="control-button start-button" onClick={startGame}>
-          Start
-        </button>
-        <button className="control-button stop-button" onClick={stopGame}>
-          Stop
-        </button>
-      </div>
-    </motion.div>
+    </section>
   );
 };
 

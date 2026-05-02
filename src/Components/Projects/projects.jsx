@@ -1,55 +1,78 @@
-import ProjectCard from './ProjectCard.jsx';
+import ProjectCard from "./ProjectCard.jsx";
+import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
 
 const projectData = [
   {
-    title: "WanderLust - Airbnb Clone",
-    main: "This is an Airbnb Clone called WanderLust and this has been built using Node.js, Express.js and MongoDB along with some libraries like passport and routers , etc., which has been deployed on Render.",
+    title: "HuskerTennis — Club Management Platform",
+    main: "Complete tennis club management system with player profiles, live leaderboard rankings, automated match reminders via Nodemailer, and RESTful APIs — deployed to client production.",
+    gitHubLink: "https://github.com/nagarajendradronadula",
+    emoji: "🎾",
+    tags: ["React.js", "Node.js", "MongoDB", "Nodemailer"],
+  },
+  {
+    title: "MeshVista — AI 3D Model Marketplace",
+    main: "AI-powered marketplace integrating Microsoft's Trellis.2 on GCP to convert 2D images into downloadable 3D models, with subscription gates, creator pricing, and in-browser 3D preview.",
+    gitHubLink: "https://github.com/nagarajendradronadula",
+    emoji: "🧊",
+    tags: ["React.js", "Node.js", "GCP", "Trellis.2"],
+  },
+  {
+    title: "Intelina — AI Voice Agent",
+    main: "AI-powered voice agent using NVIDIA PersonaPlex on GCP with RAG for custom business context, MCP for tool orchestration, and Twilio telephony for natural phone conversations.",
+    gitHubLink: "https://github.com/nagarajendradronadula",
+    emoji: "🤖",
+    tags: ["Python", "FastAPI", "GCP", "Twilio"],
+  },
+  {
+    title: "WanderLust — Airbnb Clone",
+    main: "Full-stack Airbnb clone with authentication via Passport, RESTful routing, image uploads, and review system — built with Node.js, Express.js and MongoDB.",
     gitHubLink: "https://github.com/nagarajendradronadula/MajorProject.git",
     liveLink: "http://majorproject-bv6r.onrender.com/",
-  },
-  {
-    title: "DNR - Portfolio",
-    main: "This project is a personal portfolio website built with React, featuring various sections such as Home, About, Skills, Projects, and Footer.",
-    gitHubLink: "https://github.com/nagarajendradronadula/My-Portfolio",
-    liveLink: "https://dnr-portfolio.vercel.app/",
-  },
-  {
-    title: "Weather App",
-    main: "This is a weather app built using HTML, CSS and JavaScript with an intuitive user interface where a user can search for any city and get the weather details.",
-    gitHubLink: "https://github.com/nagarajendradronadula/MyGithub-Repo/tree/5cbadbb85c561866b45ee2eb3144018690a0101c/Projects/weather%20app",
+    emoji: "🏠",
+    tags: ["Node.js", "Express.js", "MongoDB"],
   },
   {
     title: "Chat With Gemini",
-    main: "This is a chat application built using Node.js, Express.js, MongoDB and Google Gemini API where it has an intuitive user interface where a user can ask for any query and get the response from Google's Gemini through the customised interface.",
+    main: "AI chat application using Node.js, Express.js, MongoDB and Google Gemini API with a customized conversational interface for real-time AI responses.",
     gitHubLink: "https://github.com/nagarajendradronadula/MyGithub-Repo/tree/5cbadbb85c561866b45ee2eb3144018690a0101c/Projects/chatWithAI",
+    emoji: "💬",
+    tags: ["Node.js", "Gemini API", "MongoDB"],
   },
   {
     title: "Enhanced Search",
-    main: "This is a search based webpage built using Node.js, Express.js where a user can search for anything and get up to 12 results of YouTube Videos, NEWS Articles and Google Scholar results.",
+    main: "Multi-source search engine aggregating YouTube, News, and Google Scholar results into a unified interface built with Node.js and Express.js.",
     gitHubLink: "https://github.com/nagarajendradronadula/MyGithub-Repo/tree/5cbadbb85c561866b45ee2eb3144018690a0101c/Projects/enhanced-search",
-  }
+    emoji: "🔍",
+    tags: ["Node.js", "Express.js", "APIs"],
+  },
 ];
 
 const Projects = () => {
-  return (
-    <div id="Projects" className="p-10 md:p-24 text-white">
-      <div className="text-center w-full">
-        <h1 className="text-2xl md:text-4xl font-bold tracking-wider headings">My Works</h1>
-      </div>
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
-      <div className="py-12 px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projectData.map((project, index) => (
-          <ProjectCard
-            key={index}
-            custom={index}
-            title={project.title}
-            main={project.main}
-            gitHubLink={project.gitHubLink}
-            liveLink={project.liveLink}
-          />
-        ))}
+  return (
+    <section id="projects" ref={ref}>
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-heading">
+            My <span className="gradient-text">Projects</span>
+          </h2>
+          <div className="accent-line" />
+          <p className="section-subtitle">Things I&apos;ve built</p>
+        </motion.div>
+
+        <div className="projects-grid">
+          {projectData.map((project, index) => (
+            <ProjectCard key={index} {...project} index={index} inView={inView} />
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

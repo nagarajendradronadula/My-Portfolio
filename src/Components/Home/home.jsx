@@ -1,49 +1,165 @@
-// import profileImage from "../../assets/IMG_20220813_192157-modified-removebg-preview-modified.png";
 import profileImage from "../../assets/IMG_20250512_034130-removebg-preview.png";
-import backgroundImage from "../../assets/graph (1).png";
 import Resume from "../../assets/DNR-RESUME.pdf";
-import "./home.css";
+import { motion } from "framer-motion";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { MdOutlineMail } from "react-icons/md";
+import { useState, useEffect } from "react";
+
+const roles = [
+  "Full Stack Developer",
+  "MERN Stack Engineer",
+  "React.js Developer",
+  "Backend Developer",
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.15, duration: 0.7, ease: "easeOut" },
+  }),
+};
 
 const Home = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = roles[roleIndex];
+    let timeout;
+
+    if (!isDeleting && text === currentRole) {
+      timeout = setTimeout(() => setIsDeleting(true), 2000);
+    } else if (isDeleting && text === "") {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    } else {
+      timeout = setTimeout(
+        () => {
+          setText(
+            isDeleting
+              ? currentRole.substring(0, text.length - 1)
+              : currentRole.substring(0, text.length + 1)
+          );
+        },
+        isDeleting ? 40 : 80
+      );
+    }
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, roleIndex]);
+
   return (
-    <div
-      id="Home"
-      className="text-white flex w-full justify-between align-text-bottom items-start p-10 md:p-20"
-    >
-      <div className="md:w-3/5 md:pt-10 ml-36 hero-text">
-        <h1 className="text-2xl md:text-4xl font-bold flex leading-normal tracking-wide">
-          Hello, I am
-        </h1>
-        <h1 className="text-2xl md:text-4xl py-4 font-bold flex leading-normal tracking-wide">
-          NAGA RAJENDRA DRONADULA
-        </h1>
-        <p className="text-sm md:text-2xl tracking-wide bg-white-900 mt-5 typewriter">
-          &nbsp;FULL STACK DEVELOPER | JAVA | PYTHON
-        </p>
-        {/* <a href={Resume} download="DNR-Resume.pdf"> */}
-        <a href={Resume} target="_blank">
-          <button className="mt-5 md:md-10 text-white text-md md:text-lg md:py-2 md:px-4 hover:opacity-85 duration-300 hover:scale-105 font-semibold rounded-3xl bg-[#465697] border-solid">
-            Here&apos;s My Resume
-          </button>
-        </a>
-      </div>
-      <div className="flex justify-center align-center mr-36">
-        <div className="home-img">
-          <img
-            src={backgroundImage}
-            alt="background-image"
-            className="background-image"
-          />
-          <div className="profile-img-parent">
-            <img
-              src={profileImage}
-              alt="profile-image"
-              className="profile-image"
-            />
-          </div>
+    <section id="home" className="hero">
+      <div className="hero-inner">
+        <div className="hero-content">
+          <motion.div
+            className="status-badge"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={0}
+          >
+            <span className="status-dot" />
+            Available for opportunities
+          </motion.div>
+
+          <motion.p
+            className="hero-greeting"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={1}
+          >
+            Hello, I&apos;m
+          </motion.p>
+
+          <motion.h1
+            className="hero-name"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={2}
+          >
+            Naga Rajendra{" "}
+            <span className="gradient-text">Dronadula</span>
+          </motion.h1>
+
+          <motion.p
+            className="hero-title"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={3}
+          >
+            <span>{text}</span>
+            <span className="typing-cursor" />
+          </motion.p>
+
+          <motion.div
+            className="hero-cta-group"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={4}
+          >
+            <a href={Resume} target="_blank" rel="noreferrer" className="btn-primary">
+              View Resume
+            </a>
+            <a href="#contact" className="btn-outline">
+              Get in Touch
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="hero-socials"
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            custom={5}
+          >
+            <a
+              href="https://github.com/nagarajendradronadula"
+              target="_blank"
+              rel="noreferrer"
+              className="social-icon"
+              aria-label="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/nagarajendradronadula/"
+              target="_blank"
+              rel="noreferrer"
+              className="social-icon"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+            <a
+              href="mailto:nagarajendra432@gmail.com"
+              className="social-icon"
+              aria-label="Email"
+            >
+              <MdOutlineMail />
+            </a>
+          </motion.div>
         </div>
+
+        <motion.div
+          className="hero-image-wrapper"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <div className="hero-image-ring">
+            <img src={profileImage} alt="Naga Rajendra Dronadula" />
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 

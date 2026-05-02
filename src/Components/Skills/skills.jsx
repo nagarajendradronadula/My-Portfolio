@@ -1,89 +1,71 @@
-import "./skills.css";
 import {
-  FaCss3,
-  FaHtml5,
-  FaJs,
-  FaNodeJs,
-  FaReact,
-  FaJava,
-  FaPython,
-  FaGithub,
-  FaBootstrap,
+  FaCss3, FaHtml5, FaJs, FaNodeJs, FaReact, FaJava, FaPython, FaGithub, FaAws,
 } from "react-icons/fa";
 import {
-  SiExpress,
-  SiMysql,
-  SiMongodb,
-  SiTailwindcss,
-  SiRedux,
+  SiExpress, SiMysql, SiMongodb, SiTailwindcss, SiRedux, SiTypescript,
+  SiNextdotjs, SiPostgresql, SiGooglecloud, SiTwilio, SiFastapi,
 } from "react-icons/si";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 
+const skills = [
+  { Icon: FaJava, name: "Java", color: "#007396" },
+  { Icon: SiTypescript, name: "TypeScript", color: "#3178C6" },
+  { Icon: FaJs, name: "JavaScript", color: "#F7DF1E" },
+  { Icon: FaPython, name: "Python", color: "#306998" },
+  { Icon: FaReact, name: "React.js", color: "#61DAFB" },
+  { Icon: SiNextdotjs, name: "Next.js", color: "#FFFFFF" },
+  { Icon: FaNodeJs, name: "Node.js", color: "#339933" },
+  { Icon: SiExpress, name: "Express.js", color: "#FFFFFF" },
+  { Icon: SiFastapi, name: "FastAPI", color: "#009688" },
+  { Icon: SiMongodb, name: "MongoDB", color: "#47A248" },
+  { Icon: SiPostgresql, name: "PostgreSQL", color: "#336791" },
+  { Icon: SiMysql, name: "MySQL", color: "#4479A1" },
+  { Icon: FaHtml5, name: "HTML5", color: "#E34F26" },
+  { Icon: FaCss3, name: "CSS3", color: "#1572B6" },
+  { Icon: SiTailwindcss, name: "Tailwind", color: "#06B6D4" },
+  { Icon: SiRedux, name: "Redux", color: "#764ABC" },
+  { Icon: SiTwilio, name: "Twilio", color: "#F22F46" },
+  { Icon: SiGooglecloud, name: "GCP", color: "#4285F4" },
+  { Icon: FaAws, name: "AWS", color: "#FF9900" },
+  { Icon: FaGithub, name: "GitHub", color: "#FFFFFF" },
+];
+
 const Skills = () => {
-  const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: false });
-  
-  const tileVariants = {
-    hidden: { x: 400, opacity: 0 },
-    visible: (i) => ({
-      x: 0,
-      opacity: 1,
-      transition: {
-        delay: i * 0.10, // delay increases per tile (0.1s, 0.2s, 0.3s, etc.)
-        duration: 1.2,
-        ease: "easeInOut",
-      },
-    }),
-  };
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <div id="Skills" className="p-10 md:p-24">
-      <div className="text-center w-full">
-        <h1 className="text-2xl md:text-4xl text-white font-bold tracking-wider text-center headings">
-          Skillset
-        </h1>
-      </div>
-      <div className="flex flex-wrap items-center justify-around">
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 md:p-12 py-10">
-          {[
-            { Icon: FaJava, name: "Java", color: "#007396" },
-            { Icon: FaPython, name: "Python", color: "#306998" },
-            { Icon: FaHtml5, name: "HTML5", color: "#E34F26" },
-            { Icon: FaCss3, name: "CSS3", color: "#1572B6" },
-            { Icon: FaJs, name: "JavaScript", color: "#F7DF1E" },
-            { Icon: FaNodeJs, name: "Node.js", color: "#339933" },
-            { Icon: SiExpress, name: "Express.js", color: "#FFFFFF" },
-            { Icon: FaReact, name: "React.js", color: "#61DAFB" },
-            { Icon: SiMongodb, name: "MongoDB", color: "#47A248" },
-            { Icon: SiMysql, name: "MySQL", color: "#4479A1" },
-            { Icon: SiTailwindcss, name: "Tailwind CSS", color: "#06B6D4" },
-            { Icon: SiRedux, name: "Redux", color: "#764ABC" },
-            { Icon: FaGithub, name: "GitHub", color: "#FFFFFF" },
-            { Icon: FaBootstrap, name: "Bootsrap CSS", color: "#A66ADE" },
-          ].map(({ Icon, name, color }, idx) => (
-            <div key={idx} className="tiles-container">
-              <motion.div
-                className="tiles"
-                ref={ref}
-                custom={idx}
-                variants={tileVariants}
-                initial="hidden"
-                animate={inView ? "visible" : "hidden"}
-                whileHover={{
-                  scale: 1.05,
-                  transition: { duration: 0.3 },
-                }}
-              >
-                <Icon color={color} size={100} />
-                <p className="text-white text-center text-xl font-semibold mt-2 tracking-wider">
-                  {name}
-                </p>
-              </motion.div>
-            </div>
+    <section id="skills" ref={ref}>
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-heading">
+            My <span className="gradient-text">Skillset</span>
+          </h2>
+          <div className="accent-line" />
+          <p className="section-subtitle">Technologies I work with</p>
+        </motion.div>
+
+        <div className="skills-grid">
+          {skills.map(({ Icon, name, color }, idx) => (
+            <motion.div
+              className="skill-tile"
+              key={name}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: idx * 0.05, duration: 0.5 }}
+              whileHover={{ scale: 1.05 }}
+            >
+              <Icon color={color} size={42} />
+              <p>{name}</p>
+            </motion.div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

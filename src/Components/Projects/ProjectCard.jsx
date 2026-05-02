@@ -1,60 +1,46 @@
 /* eslint-disable react/prop-types */
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import bannerImg from "../../assets/projectCard.png";
-import "./projectCard.css";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
-const ProjectCard = ({ title, main, gitHubLink, liveLink, custom }) => {
-  const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: false });
-
-  const tileVariants = {
-    hidden: { x: 400, opacity: 0 },
-    visible: (i) => ({
-      x: 0,
-      opacity: 1,
-      transition: {
-        delay: i * 0.2,
-        duration: 1.2,
-        ease: "easeInOut",
-      },
-    }),
-  };
-
+const ProjectCard = ({ title, main, gitHubLink, liveLink, emoji, tags, index, inView }) => {
   return (
     <motion.div
-      className="projectCard md:p-6 bg-[#1f2937] rounded-xl shadow-lg"
-      ref={ref}
-      custom={custom}
-      variants={tileVariants}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
-      whileHover={{
-        scale: 1.05,
-        transition: { duration: 0.3 },
-      }}
+      className="project-card"
+      initial={{ opacity: 0, y: 40 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
+      whileHover={{ y: -6 }}
     >
-      <img className="w-full h-40 object-cover rounded-t-xl" src={bannerImg} alt="Project banner" />
-      <h3 className="px-4 pt-4 text-xl md:text-2xl font-bold text-center leading-normal">
-        {title}
-      </h3>
-      <p className="px-4 text-md text-justify leading-tight py-2">
-        {main}
-      </p>
-      <div className="mt-2 p-4 flex justify-center gap-6">
-        {liveLink && (
-          <button
-            onClick={() => window.open(liveLink, "_blank")}
-            className="text-white py-2 px-4 text-sm md:text-lg hover:opacity-85 duration-300 hover:scale-105 font-semibold rounded-3xl bg-[#465697]"
-          >
-            Demo
-          </button>
+      <div className="project-card-banner">{emoji}</div>
+
+      <div className="project-card-body">
+        <h3>{title}</h3>
+        <p>{main}</p>
+
+        {tags && (
+          <div className="project-tags">
+            {tags.map((tag) => (
+              <span key={tag} className="project-tag">{tag}</span>
+            ))}
+          </div>
         )}
-        <button
-          onClick={() => window.open(gitHubLink, "_blank")}
-          className="text-white py-2 px-4 text-sm md:text-lg duration-300 hover:scale-105 font-semibold rounded-3xl bg-[#465697]"
-        >
-          Source Code
-        </button>
+
+        <div className="project-card-actions">
+          {liveLink && (
+            <button
+              className="project-btn project-btn-primary"
+              onClick={() => window.open(liveLink, "_blank")}
+            >
+              <FaExternalLinkAlt size={12} /> Demo
+            </button>
+          )}
+          <button
+            className="project-btn project-btn-secondary"
+            onClick={() => window.open(gitHubLink, "_blank")}
+          >
+            <FaGithub size={14} /> Code
+          </button>
+        </div>
       </div>
     </motion.div>
   );

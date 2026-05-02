@@ -1,44 +1,94 @@
 import { MdOutlineMail } from "react-icons/md";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import EmailForm from "./EmailForm/email";
-import "./footer.css";
+import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
 
 const Footer = () => {
-  return (
-      <div className="bg-[#465697] text-white p-10 md:p-12 items-center">
-    <div
-      id="Contact"
-      className="flex justify-around p-10 md:p-12 items-center"
-      >
-      <div>
-        <h1 className="text-9xl md:text:6xl font-bold footer-heading">Wanna Collaborate with Me!</h1>
-        <h3 className="text-lg md:text-2xl font-normal mb-5 footer-para">
-          Feel free to reach me out!
-        </h3>
+  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
-        <ul className="text-normal md:txt-xl mt-5">
-          <li className="flex gap-1 items-center mt-5 text-lg">
-            <MdOutlineMail size={32} />
-            <a href="mailto:nagarajendra432@gmail.com" target="_blank">nagarajendra432@gmail</a>
-          </li>
-          <li className="flex gap-1 items-center mt-4 tezt-lg">
-            <FaLinkedin size={32} />
-            <a href="https://www.linkedin.com/in/nagarajendradronadula/" target="_blank">
-              linkedin.com/nagarajendradronadula
+  return (
+    <footer id="contact" className="contact-section" ref={ref}>
+      <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-heading">
+            Get in <span className="gradient-text">Touch</span>
+          </h2>
+          <div className="accent-line" />
+          <p className="section-subtitle">
+            Let&apos;s collaborate — feel free to reach out!
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="contact-grid"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
+          <div className="contact-info">
+            <h3>
+              Let&apos;s build something{" "}
+              <span className="gradient-text">amazing</span> together
+            </h3>
+            <p>
+              I&apos;m always open to discussing new projects, creative ideas,
+              or opportunities to be part of your vision.
+            </p>
+
+            <a href="mailto:nagarajendra432@gmail.com" className="contact-link">
+              <div className="contact-link-icon">
+                <MdOutlineMail />
+              </div>
+              <div className="contact-link-text">
+                <span>Email</span>
+                <p>nagarajendra432@gmail.com</p>
+              </div>
             </a>
-          </li>
-          <li className="flex gap-1 items-center mt-4 text-lg">
-            <FaGithub size={32} />
-            <a href="https://github.com/nagarajendradronadula" target="_blank">
-              github.com/nagarajendradronadula
+
+            <a
+              href="https://www.linkedin.com/in/nagarajendradronadula/"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              <div className="contact-link-icon">
+                <FaLinkedin />
+              </div>
+              <div className="contact-link-text">
+                <span>LinkedIn</span>
+                <p>nagarajendradronadula</p>
+              </div>
             </a>
-          </li>
-        </ul>
+
+            <a
+              href="https://github.com/nagarajendradronadula"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              <div className="contact-link-icon">
+                <FaGithub />
+              </div>
+              <div className="contact-link-text">
+                <span>GitHub</span>
+                <p>nagarajendradronadula</p>
+              </div>
+            </a>
+          </div>
+
+          <EmailForm />
+        </motion.div>
       </div>
-      <EmailForm />
+
+      <div className="footer-bar">
+        Made with ❤️ by <strong>D.N.R</strong> · {new Date().getFullYear()}
       </div>
-      <h2 className="bottom-text">Made with ❤️ by <b>D.N.R</b></h2>
-    </div>
+    </footer>
   );
 };
 

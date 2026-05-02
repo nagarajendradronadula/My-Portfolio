@@ -1,6 +1,5 @@
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import "./email.css";
 
 function ContactForm() {
   const form = useRef();
@@ -10,6 +9,7 @@ function ContactForm() {
     subject: "",
     message: "",
   });
+  const [toast, setToast] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,88 +20,75 @@ function ContactForm() {
 
     emailjs
       .sendForm(
-        "service_vnd2o19", // Replace with your Service ID
-        "template_vr90enp", // Replace with your Template ID
+        "service_vnd2o19",
+        "template_vr90enp",
         form.current,
-        "WK0Y_E7VqGXtZOFUU" // Replace with your Public Key
+        "WK0Y_E7VqGXtZOFUU"
       )
       .then(
-        (result) => {
-          console.log(result.text);
-          alert("Message sent successfully!");
-          // Reset form data
+        () => {
+          setToast({ type: "success", msg: "Message sent successfully!" });
           setFormData({ name: "", email: "", subject: "", message: "" });
+          setTimeout(() => setToast(null), 4000);
         },
-        (error) => {
-          console.log(error.text);
-          alert("Failed to send the message. Please try again.");
+        () => {
+          setToast({ type: "error", msg: "Failed to send. Please try again." });
+          setTimeout(() => setToast(null), 4000);
         }
       );
   };
 
   return (
-    <form
-      ref={form}
-      onSubmit={sendEmail}
-      className="form"
-    >
-       <label className="label">
-        Name:
-        <br />
+    <form ref={form} onSubmit={sendEmail} className="contact-form glass-card">
+      <div className="form-group">
+        <label>Name</label>
         <input
           type="text"
           name="name"
           value={formData.name}
           onChange={handleChange}
-          className="input"
-          placeholder="Enter your name"
+          placeholder="Your name"
           required
         />
-      </label>
-      <br />
-      <label className="label">
-        Email:
-        <br />
+      </div>
+      <div className="form-group">
+        <label>Email</label>
         <input
-          type="text"
+          type="email"
           name="email"
           value={formData.email}
           onChange={handleChange}
-          className="input"
-          placeholder="Enter your email"
+          placeholder="your@email.com"
           required
         />
-      </label>
-      <br />
-       <label className="label">
-        Subject:
-        <br />
+      </div>
+      <div className="form-group">
+        <label>Subject</label>
         <input
           type="text"
           name="subject"
           value={formData.subject}
           onChange={handleChange}
-          className="input"
-          placeholder="Enter the subject"
+          placeholder="What's this about?"
           required
         />
-      </label>
-      <br />
-      <label className="label">
-        Message:
+      </div>
+      <div className="form-group">
+        <label>Message</label>
         <textarea
           name="message"
           value={formData.message}
           onChange={handleChange}
-          className="textarea"
-          placeholder="Enter your message"
+          placeholder="Your message..."
           required
-        ></textarea>
-      </label>
-      <br />
-      <button className="button" type="submit">
-        Send Message
+        />
+      </div>
+      <button className="form-submit" type="submit">
+        Send Message →
       </button>
+      {toast && (
+        <div className={`form-toast ${toast.type}`}>{toast.msg}</div>
+      )}
     </form>
   );
 }
